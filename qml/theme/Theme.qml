@@ -22,25 +22,25 @@ QtObject {
 
     function fallback(name) {
         const darkPalette = {
-            bg: "#141319", bgElevated: "#1B1A22", surface: "#211F2A",
-            surfaceAlt: "#262432", surfaceHover: "#2C2A3A", surfaceActive: "#322F44",
-            border: "#33303F", borderStrong: "#46415C", textPrimary: "#ECE9F4",
-            textSecondary: "#A8A3BA", textMuted: "#6F6A80", accent: "#8B7CF8",
-            accentStrong: "#A294FB", accentSoft: "#2A2740", accentSoftHover: "#33305A",
-            success: "#5FD38C", successSoft: "#1C2F24", warn: "#E9C46A",
-            warnSoft: "#332B1B", danger: "#F2768A", dangerSoft: "#33202A",
-            info: "#7CB8F8", infoSoft: "#1D2A38", scrim: "#0B0A0F",
-            focusRing: "#A294FB", onAccent: "#14131A", selection: "#8B7CF8"
+            bg: "#18191B", bgElevated: "#1C1D1F", surface: "#1F2023",
+            surfaceAlt: "#232428", surfaceHover: "#292A2E", surfaceActive: "#303136",
+            border: "#2B2C30", borderStrong: "#3A3C42", textPrimary: "#D9DADD",
+            textSecondary: "#9B9DA3", textMuted: "#676A72", accent: "#8B7CF8",
+            accentStrong: "#A294FB", accentSoft: "#29263B", accentSoftHover: "#332F49",
+            success: "#69C98D", successSoft: "#203128", warn: "#D8B864",
+            warnSoft: "#322C1E", danger: "#E57B8C", dangerSoft: "#352329",
+            info: "#78AEE8", infoSoft: "#202C39", scrim: "#0B0C0D",
+            focusRing: "#A294FB", onAccent: "#151519", selection: "#8B7CF8"
         }
         const lightPalette = {
-            bg: "#F6F5FB", bgElevated: "#FFFFFF", surface: "#FFFFFF",
-            surfaceAlt: "#F1EFF7", surfaceHover: "#E9E6F2", surfaceActive: "#E0DCF0",
-            border: "#E2DFEE", borderStrong: "#C8C2DE", textPrimary: "#211F2A",
-            textSecondary: "#5C576E", textMuted: "#8F8AA0", accent: "#6C5CE7",
-            accentStrong: "#5748C9", accentSoft: "#EEEBFB", accentSoftHover: "#E3DEF7",
-            success: "#2F9E5F", successSoft: "#E4F5EB", warn: "#B8860B",
-            warnSoft: "#FBF3DD", danger: "#D64563", dangerSoft: "#FBE9ED",
-            info: "#2D7DD2", infoSoft: "#E6F0FA", scrim: "#0B0A0F",
+            bg: "#F5F5F6", bgElevated: "#F0F0F2", surface: "#FFFFFF",
+            surfaceAlt: "#F4F4F5", surfaceHover: "#EDEDEF", surfaceActive: "#E5E5E8",
+            border: "#DEDFE2", borderStrong: "#C7C8CC", textPrimary: "#222326",
+            textSecondary: "#666970", textMuted: "#91949B", accent: "#6C5CE7",
+            accentStrong: "#5748C9", accentSoft: "#ECEAF8", accentSoftHover: "#E2DEF6",
+            success: "#34865A", successSoft: "#E7F2EB", warn: "#9B7417",
+            warnSoft: "#F7F0DE", danger: "#BF5368", dangerSoft: "#F7E9EC",
+            info: "#3977B7", infoSoft: "#E7EFF7", scrim: "#0B0C0D",
             focusRing: "#6C5CE7", onAccent: "#FFFFFF", selection: "#6C5CE7"
         }
         return (dark ? darkPalette : lightPalette)[name]
@@ -79,12 +79,28 @@ QtObject {
     readonly property color onAccent: c("onAccent")
     readonly property color selection: c("selection")
 
-    readonly property int radiusSmall: 6
-    readonly property int radiusMedium: 10
-    readonly property int radiusLarge: 14
-    readonly property int radiusXLarge: 18
+    // Compact desktop design tokens. Color remains theme-engine driven; geometry does not.
+    readonly property int radiusSmall: 4
+    readonly property int radiusMedium: 6
+    readonly property int radiusLarge: 8
+    readonly property int radiusXLarge: 10
+
+    readonly property int spacingXXSmall: 4
+    readonly property int spacingXSmall: 6
     readonly property int spacingSmall: 8
     readonly property int spacingMedium: 12
     readonly property int spacingLarge: 16
-    readonly property int spacingXLarge: 24
+    readonly property int spacingXLarge: 20
+    readonly property int spacingXXLarge: 24
+
+    readonly property int textTiny: 10
+    readonly property int textSmall: 11
+    readonly property int textBody: 12
+    readonly property int textSection: 13
+    readonly property int textTitle: 16
+
+    readonly property int controlHeightSmall: 26
+    readonly property int controlHeight: 30
+    readonly property int sidebarWidth: 196
+    readonly property int contentMargin: 20
 }
