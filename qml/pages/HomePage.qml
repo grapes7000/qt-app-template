@@ -10,23 +10,34 @@ ScrollView {
 
     ColumnLayout {
         width: parent.width
-        spacing: 16
+        spacing: Theme.spacingLarge
 
-        Text {
-            text: "Generic Qt frontend"
-            color: Theme.textPrimary
-            font.family: Theme.fontFamily
-            font.pixelSize: 28
-            font.weight: Font.Bold
+        ColumnLayout {
+            spacing: Theme.spacingXXSmall
+            Layout.fillWidth: true
+
+            Text {
+                text: "Generic Qt frontend"
+                color: Theme.textPrimary
+                font.family: Theme.fontFamily
+                font.pixelSize: Theme.textTitle
+                font.weight: Font.DemiBold
+            }
+
+            Text {
+                text: "Reusable PySide6 + QML shell with a Python bridge and live theme integration."
+                color: Theme.textSecondary
+                font.family: Theme.fontFamily
+                font.pixelSize: Theme.textBody
+                wrapMode: Text.WordWrap
+                Layout.fillWidth: true
+            }
         }
 
-        Text {
-            text: "A reusable PySide6 + QML shell with a Python bridge and live theme-engine integration."
-            color: Theme.textSecondary
-            font.family: Theme.fontFamily
-            font.pixelSize: 14
-            wrapMode: Text.WordWrap
+        Rectangle {
             Layout.fillWidth: true
+            implicitHeight: 1
+            color: Theme.border
         }
 
         Card {
@@ -36,18 +47,26 @@ ScrollView {
 
             RowLayout {
                 Layout.fillWidth: true
-                spacing: 12
+                spacing: Theme.spacingSmall
 
                 TextField {
                     id: nameField
                     placeholderText: "Your name"
                     Layout.fillWidth: true
+                    implicitHeight: Theme.controlHeight
+                    leftPadding: Theme.spacingSmall
+                    rightPadding: Theme.spacingSmall
                     color: Theme.textPrimary
+                    placeholderTextColor: Theme.textMuted
                     font.family: Theme.fontFamily
+                    font.pixelSize: Theme.textBody
+                    selectionColor: Theme.selection
+                    selectedTextColor: Theme.onAccent
                     background: Rectangle {
                         color: Theme.surfaceAlt
                         border.color: nameField.activeFocus ? Theme.focusRing : Theme.border
-                        radius: Theme.radiusMedium
+                        border.width: 1
+                        radius: Theme.radiusSmall
                     }
                 }
 
@@ -62,7 +81,7 @@ ScrollView {
                 text: appBridge.statusMessage
                 color: Theme.textSecondary
                 font.family: Theme.fontFamily
-                font.pixelSize: 13
+                font.pixelSize: Theme.textBody
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
             }
