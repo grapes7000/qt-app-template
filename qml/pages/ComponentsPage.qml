@@ -11,47 +11,65 @@ Flickable {
     ColumnLayout {
         id: content
         width: parent.width
-        spacing: 16
+        spacing: Theme.spacingLarge
 
-        Text {
-            text: "Components"
-            color: Theme.textPrimary
-            font.family: Theme.fontFamily
-            font.pixelSize: 28
-            font.weight: Font.Bold
+        ColumnLayout {
+            spacing: Theme.spacingXXSmall
+            Layout.fillWidth: true
+
+            Text {
+                text: "Components"
+                color: Theme.textPrimary
+                font.family: Theme.fontFamily
+                font.pixelSize: Theme.textTitle
+                font.weight: Font.DemiBold
+            }
+
+            Text {
+                text: "Compact primitives driven by semantic theme tokens."
+                color: Theme.textSecondary
+                font.family: Theme.fontFamily
+                font.pixelSize: Theme.textBody
+            }
+        }
+
+        Rectangle {
+            Layout.fillWidth: true
+            implicitHeight: 1
+            color: Theme.border
         }
 
         Card {
             title: "Reusable primitives"
-            subtitle: "These controls intentionally depend on semantic Theme tokens, not app-specific colors."
+            subtitle: "Controls depend on semantic Theme tokens, not app-specific colors."
             Layout.fillWidth: true
 
             RowLayout {
-                spacing: 12
+                spacing: Theme.spacingMedium
                 PrimaryButton { text: "Primary action" }
                 Text {
                     text: "Accent"
                     color: Theme.accent
                     font.family: Theme.fontFamily
-                    font.pixelSize: 14
+                    font.pixelSize: Theme.textBody
                 }
                 Text {
                     text: "Success"
                     color: Theme.success
                     font.family: Theme.fontFamily
-                    font.pixelSize: 14
+                    font.pixelSize: Theme.textBody
                 }
                 Text {
                     text: "Warning"
                     color: Theme.warn
                     font.family: Theme.fontFamily
-                    font.pixelSize: 14
+                    font.pixelSize: Theme.textBody
                 }
                 Text {
                     text: "Danger"
                     color: Theme.danger
                     font.family: Theme.fontFamily
-                    font.pixelSize: 14
+                    font.pixelSize: Theme.textBody
                 }
             }
         }
@@ -61,7 +79,7 @@ Flickable {
             Layout.fillWidth: true
 
             RowLayout {
-                spacing: 12
+                spacing: Theme.spacingSmall
                 Repeater {
                     model: [
                         { label: "Surface", color: Theme.surface },
@@ -71,17 +89,18 @@ Flickable {
                     ]
                     delegate: Rectangle {
                         required property var modelData
-                        implicitWidth: 130
-                        implicitHeight: 72
-                        radius: Theme.radiusMedium
+                        implicitWidth: 112
+                        implicitHeight: 54
+                        radius: Theme.radiusSmall
                         color: modelData.color
                         border.color: Theme.border
+                        border.width: 1
                         Text {
                             anchors.centerIn: parent
                             text: modelData.label
-                            color: Theme.textPrimary
+                            color: Theme.textSecondary
                             font.family: Theme.fontFamily
-                            font.pixelSize: 12
+                            font.pixelSize: Theme.textSmall
                         }
                     }
                 }
