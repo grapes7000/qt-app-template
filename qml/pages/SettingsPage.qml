@@ -4,34 +4,52 @@ import "../components"
 import "../theme"
 
 ColumnLayout {
-    spacing: 16
+    spacing: Theme.spacingLarge
 
-    Text {
-        text: "Settings"
-        color: Theme.textPrimary
-        font.family: Theme.fontFamily
-        font.pixelSize: 28
-        font.weight: Font.Bold
+    ColumnLayout {
+        spacing: Theme.spacingXXSmall
+        Layout.fillWidth: true
+
+        Text {
+            text: "Settings"
+            color: Theme.textPrimary
+            font.family: Theme.fontFamily
+            font.pixelSize: Theme.textTitle
+            font.weight: Font.DemiBold
+        }
+
+        Text {
+            text: "Theme and application appearance details."
+            color: Theme.textSecondary
+            font.family: Theme.fontFamily
+            font.pixelSize: Theme.textBody
+        }
+    }
+
+    Rectangle {
+        Layout.fillWidth: true
+        implicitHeight: 1
+        color: Theme.border
     }
 
     Card {
         title: "Theme engine"
-        subtitle: themeBridge.connected ? "Connected to the active desktop theme contract." : "Theme contract not found; using built-in fallback tokens."
+        subtitle: themeBridge.connected ? "Connected to the active desktop theme contract." : "Theme contract not found; using built-in neutral fallback tokens."
         Layout.fillWidth: true
 
         GridLayout {
             columns: 2
-            columnSpacing: 18
-            rowSpacing: 8
+            columnSpacing: Theme.spacingLarge
+            rowSpacing: Theme.spacingSmall
 
-            Text { text: "Theme"; color: Theme.textMuted; font.family: Theme.fontFamily }
-            Text { text: Theme.engineName; color: Theme.textPrimary; font.family: Theme.fontFamily }
-            Text { text: "Mode"; color: Theme.textMuted; font.family: Theme.fontFamily }
-            Text { text: Theme.dark ? "Dark" : "Light"; color: Theme.textPrimary; font.family: Theme.fontFamily }
-            Text { text: "Font"; color: Theme.textMuted; font.family: Theme.fontFamily }
-            Text { text: Theme.fontFamily.length ? Theme.fontFamily : "Application default"; color: Theme.textPrimary; font.family: Theme.fontFamily }
-            Text { text: "Contract"; color: Theme.textMuted; font.family: Theme.fontFamily }
-            Text { text: themeBridge.sourcePath; color: Theme.textSecondary; font.family: Theme.fontFamily; elide: Text.ElideMiddle; Layout.maximumWidth: 560 }
+            Text { text: "Theme"; color: Theme.textMuted; font.family: Theme.fontFamily; font.pixelSize: Theme.textBody }
+            Text { text: Theme.engineName; color: Theme.textPrimary; font.family: Theme.fontFamily; font.pixelSize: Theme.textBody }
+            Text { text: "Mode"; color: Theme.textMuted; font.family: Theme.fontFamily; font.pixelSize: Theme.textBody }
+            Text { text: Theme.dark ? "Dark" : "Light"; color: Theme.textPrimary; font.family: Theme.fontFamily; font.pixelSize: Theme.textBody }
+            Text { text: "Font"; color: Theme.textMuted; font.family: Theme.fontFamily; font.pixelSize: Theme.textBody }
+            Text { text: Theme.fontFamily.length ? Theme.fontFamily : "Application default"; color: Theme.textPrimary; font.family: Theme.fontFamily; font.pixelSize: Theme.textBody }
+            Text { text: "Contract"; color: Theme.textMuted; font.family: Theme.fontFamily; font.pixelSize: Theme.textBody }
+            Text { text: themeBridge.sourcePath; color: Theme.textSecondary; font.family: Theme.fontFamily; font.pixelSize: Theme.textSmall; elide: Text.ElideMiddle; Layout.maximumWidth: 560 }
         }
     }
 
