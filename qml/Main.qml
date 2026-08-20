@@ -33,23 +33,27 @@ ApplicationWindow {
         spacing: 0
 
         Rectangle {
-            Layout.preferredWidth: 220
+            Layout.preferredWidth: Theme.sidebarWidth
             Layout.fillHeight: true
             color: Theme.bgElevated
-            border.color: Theme.border
 
             ColumnLayout {
                 anchors.fill: parent
-                anchors.margins: 16
-                spacing: 8
+                anchors.leftMargin: Theme.spacingMedium
+                anchors.rightMargin: Theme.spacingMedium
+                anchors.topMargin: Theme.spacingMedium
+                anchors.bottomMargin: Theme.spacingSmall
+                spacing: Theme.spacingXSmall
 
                 Text {
                     text: appBridge.appName
                     color: Theme.textPrimary
                     font.family: Theme.fontFamily
-                    font.pixelSize: 18
-                    font.weight: Font.Bold
-                    Layout.bottomMargin: 18
+                    font.pixelSize: Theme.textSection
+                    font.weight: Font.DemiBold
+                    Layout.leftMargin: Theme.spacingXSmall
+                    Layout.rightMargin: Theme.spacingXSmall
+                    Layout.bottomMargin: Theme.spacingSmall
                     Layout.fillWidth: true
                     elide: Text.ElideRight
                 }
@@ -75,12 +79,28 @@ ApplicationWindow {
 
                 Item { Layout.fillHeight: true }
 
+                Rectangle {
+                    Layout.fillWidth: true
+                    implicitHeight: 1
+                    color: Theme.border
+                    Layout.bottomMargin: Theme.spacingXSmall
+                }
+
                 Text {
                     text: "v" + appBridge.appVersion
                     color: Theme.textMuted
                     font.family: Theme.fontFamily
-                    font.pixelSize: 11
+                    font.pixelSize: Theme.textTiny
+                    Layout.leftMargin: Theme.spacingXSmall
                 }
+            }
+
+            Rectangle {
+                anchors.top: parent.top
+                anchors.bottom: parent.bottom
+                anchors.right: parent.right
+                width: 1
+                color: Theme.border
             }
         }
 
@@ -91,7 +111,7 @@ ApplicationWindow {
 
             StackLayout {
                 anchors.fill: parent
-                anchors.margins: 32
+                anchors.margins: Theme.contentMargin
                 currentIndex: root.currentPage
 
                 HomePage {}
