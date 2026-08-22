@@ -1,21 +1,17 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import "components"
-import "pages"
 import "theme"
 
 ApplicationWindow {
     id: root
-    width: 1120
+    width: 1080
     height: 720
-    minimumWidth: 860
-    minimumHeight: 560
+    minimumWidth: 760
+    minimumHeight: 520
     visible: true
     title: appBridge.appName
     color: Theme.bg
-
-    property int currentPage: 0
 
     function syncTheme() {
         Theme.applyEngine(themeBridge.name, themeBridge.colorsJson, themeBridge.dark, themeBridge.fontFamily)
@@ -28,95 +24,189 @@ ApplicationWindow {
         function onThemeChanged() { root.syncTheme() }
     }
 
-    RowLayout {
-        anchors.fill: parent
-        spacing: 0
+    Shortcut {
+        sequence: "Left"
+        context: Qt.ApplicationShortcut
+        onActivated: appBridge.step(-1)
+    }
+    Shortcut {
+        sequence: "Right"
+        context: Qt.ApplicationShortcut
+        onActivated: appBridge.step(1)
+    }
+    Shortcut {
+        sequence: "Return"
+        context: Qt.ApplicationShortcut
+        onActivated: appBridge.applySelected()
+    }
+    Shortcut {
+        sequence: "Enter"
+        context: Qt.ApplicationShortcut
+        onActivated: appBridge.applySelected()
+    }
+    Shortcut {
+        sequence: "R"
+        context: Qt.ApplicationShortcut
+        onActivated: appBridge.refresh()
+    }
 
-        Rectangle {
-            Layout.preferredWidth: Theme.sidebarWidth
-            Layout.fillHeight: true
-            color: Theme.bgElevated
+    ColumnLayout {
+        anchors.fill: parent
+        anchors.margins: Theme.contentMargin
+        spacing: Theme.spacingMedium
+
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: Theme.spacingMedium
 
             ColumnLayout {
-                anchors.fill: parent
-                anchors.leftMargin: Theme.spacingMedium
-                anchors.rightMargin: Theme.spacingMedium
-                anchors.topMargin: Theme.spacingMedium
-                anchors.bottomMargin: Theme.spacingSmall
-                spacing: Theme.spacingXSmall
+                Layout.fillWidth: true
+                spacing: 2
 
                 Text {
-                    text: appBridge.appName
+                    text: "Wallpaper"
                     color: Theme.textPrimary
                     font.family: Theme.fontFamily
-                    font.pixelSize: Theme.textSection
+                    font.pixelSize: Theme.textTitle
                     font.weight: Font.DemiBold
-                    Layout.leftMargin: Theme.spacingXSmall
-                    Layout.rightMargin: Theme.spacingXSmall
-                    Layout.bottomMargin: Theme.spacingSmall
-                    Layout.fillWidth: true
-                    elide: Text.ElideRight
-                }
-
-                SidebarButton {
-                    text: "Home"
-                    selected: root.currentPage === 0
-                    Layout.fillWidth: true
-                    onClicked: root.currentPage = 0
-                }
-                SidebarButton {
-                    text: "Components"
-                    selected: root.currentPage === 1
-                    Layout.fillWidth: true
-                    onClicked: root.currentPage = 1
-                }
-                SidebarButton {
-                    text: "Settings"
-                    selected: root.currentPage === 2
-                    Layout.fillWidth: true
-                    onClicked: root.currentPage = 2
-                }
-
-                Item { Layout.fillHeight: true }
-
-                Rectangle {
-                    Layout.fillWidth: true
-                    implicitHeight: 1
-                    color: Theme.border
-                    Layout.bottomMargin: Theme.spacingXSmall
                 }
 
                 Text {
-                    text: "v" + appBridge.appVersion
-                    color: Theme.textMuted
+                    text: appBridge.selectedName || "No wallpapers found"
+                    color: Theme.textSecondary
                     font.family: Theme.fontFamily
-                    font.pixelSize: Theme.textTiny
-                    Layout.leftMargin: Theme.spacingXSmall
+                    font.pixelSize: Theme.textSmall
+                    elide: Text.ElideMiddle
+                    Layout.fillWidth: true
                 }
             }
 
-            Rectangle {
-                anchors.top: parent.top
-                anchors.bottom: parent.bottom
-                anchors.right: parent.right
-                width: 1
-                color: Theme.border
+            Text {
+                text: appBridge.wallpapers.length > 0
+                    ? (appBridge.selectedIndex + 1) + " / " + appBridge.wallpapers.length
+                    : "0 / 0"
+                color: Theme.textMuted
+                font.family: Theme.fontFamily
+                font.pixelSize: Theme.textSmall
             }
         }
 
         Rectangle {
+            id: previewFrame
             Layout.fillWidth: true
             Layout.fillHeight: true
-            color: Theme.bg
+            color: Theme.surface
+            radius: Theme.radiusMedium
+            border.width: 1
+            border.color: Theme.border
+            clip: true
 
-            StackLayout {
+            Image {
                 anchors.fill: parent
-                anchors.margins: Theme.contentMargin
-                currentIndex: root.currentPage
+                anchors.margins: 1
+                source: appBridge.selectedUrl
+                fillMode: Image.PreserveAspectCrop
+                asynchronous: true
+                cache: true
+                visible: appBridge.selectedUrl !== ""
+            }
 
-                HomePage {}
-                ComponentsPage {}
-                SettingsPage {}
+            Column {
+                anchors.centerIn: parent
+                spacing: Theme.spacingSmall
+                visible: appBridge.selectedUrl === ""
+
+                Text {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    text: "No wallpapers"
+                    color: Theme.textPrimary
+                    font.family: Theme.fontFamily
+                    font.pixelSize: Theme.textSection
+                    font.weight: Font.DemiBold
+                }
+                Text {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    text: "Add images to\n" + appBridge.wallpaperDirectory
+                    color: Theme.textMuted
+                    font.family: Theme.fontFamily
+                    font.pixelSize: Theme.textSmall
+                    horizontalAlignment: Text.AlignHCenter
+                }
+            }
+        }
+
+        ListView {
+            id: thumbnails
+            Layout.fillWidth: true
+            Layout.preferredHeight: 112
+            orientation: ListView.Horizontal
+            spacing: Theme.spacingSmall
+            model: appBridge.wallpapers
+            clip: true
+            currentIndex: appBridge.selectedIndex
+            boundsBehavior: Flickable.StopAtBounds
+
+            onCurrentIndexChanged: {
+                if (currentIndex >= 0 && currentIndex !== appBridge.selectedIndex)
+                    appBridge.selectIndex(currentIndex)
+            }
+
+            Connections {
+                target: appBridge
+                function onSelectedIndexChanged() {
+                    thumbnails.currentIndex = appBridge.selectedIndex
+                    if (appBridge.selectedIndex >= 0)
+                        thumbnails.positionViewAtIndex(appBridge.selectedIndex, ListView.Contain)
+                }
+            }
+
+            delegate: Rectangle {
+                required property var modelData
+                required property int index
+
+                width: 158
+                height: 96
+                radius: Theme.radiusSmall
+                color: Theme.surfaceAlt
+                border.width: appBridge.selectedIndex === index ? 2 : 1
+                border.color: appBridge.selectedIndex === index ? Theme.accent : Theme.border
+                clip: true
+
+                Image {
+                    anchors.fill: parent
+                    anchors.margins: appBridge.selectedIndex === index ? 2 : 1
+                    source: modelData.url
+                    fillMode: Image.PreserveAspectCrop
+                    asynchronous: true
+                    cache: true
+                }
+
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: appBridge.selectIndex(index)
+                }
+            }
+        }
+
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: Theme.spacingSmall
+
+            Text {
+                Layout.fillWidth: true
+                text: appBridge.statusMessage
+                color: Theme.textMuted
+                font.family: Theme.fontFamily
+                font.pixelSize: Theme.textTiny
+                elide: Text.ElideMiddle
+            }
+
+            Text {
+                text: "← → select    Enter set    R refresh"
+                color: Theme.textSecondary
+                font.family: Theme.fontFamily
+                font.pixelSize: Theme.textTiny
             }
         }
     }
