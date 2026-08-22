@@ -14,24 +14,36 @@ from theme_engine import ThemeBridge
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generic PySide6 + QML application shell")
-    parser.add_argument("--name", default="Qt App Template", help="application display name")
+    app_root = Path(__file__).resolve().parent
+
+    parser = argparse.ArgumentParser(description="Theme-aware Hyprpaper wallpaper switcher")
+    parser.add_argument("--name", default="Wallpaper Switcher", help="application display name")
     parser.add_argument("--version", default="0.1.0", help="application version exposed to QML")
+    parser.add_argument(
+        "--wallpapers",
+        type=Path,
+        default=app_root / "wallpapers",
+        help="folder containing wallpaper images",
+    )
     args = parser.parse_args()
 
     app = QGuiApplication(sys.argv)
     app.setApplicationName(args.name)
     app.setOrganizationName("grapes7000")
-    app.setDesktopFileName("qt-app-template")
+    app.setDesktopFileName("wallpaper-switcher")
 
-    bridge = AppBridge(app_name=args.name, version=args.version)
+    bridge = AppBridge(
+        app_name=args.name,
+        version=args.version,
+        wallpaper_dir=args.wallpapers,
+    )
     theme_bridge = ThemeBridge()
 
     engine = QQmlApplicationEngine()
     engine.rootContext().setContextProperty("appBridge", bridge)
     engine.rootContext().setContextProperty("themeBridge", theme_bridge)
 
-    qml_path = Path(__file__).resolve().parent / "qml" / "Main.qml"
+    qml_path = app_root / "qml" / "Main.qml"
     engine.load(QUrl.fromLocalFile(str(qml_path)))
     if not engine.rootObjects():
         print(f"ERROR: failed to load {qml_path}", file=sys.stderr)
