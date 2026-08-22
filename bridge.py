@@ -128,11 +128,15 @@ class AppBridge(QObject):
 
         wallpaper = Path(self._wallpapers[self._selected_index]["path"])
         try:
-            # Current Hyprpaper releases accept wallpaper directly; older
-            # releases use reload with the same monitor,path argument shape.
-            argument = f", {wallpaper}"
-            command = ["hyprctl", "hyprpaper", "wallpaper", argument, "cover"]
-            proc = subprocess.run(command, text=True, capture_output=True, timeout=5)
+            # Hyprpaper 0.8+ accepts the full monitor,path,fit tuple as one
+            # IPC argument. Fall back to the older reload dispatcher for older
+            # installations that still expose it.
+            proc = subprocess.run(
+                ["hyprctl", "hyprpaper", "wallpaper", f", {wallpaper}, cover"],
+                text=True,
+                capture_output=True,
+                timeout=5,
+            )
             if proc.returncode != 0:
                 proc = subprocess.run(
                     ["hyprctl", "hyprpaper", "reload", f",{wallpaper}"],
