@@ -16,9 +16,9 @@ from theme_engine import ThemeBridge
 def main() -> int:
     app_root = Path(__file__).resolve().parent
 
-    parser = argparse.ArgumentParser(description="Theme-aware Hyprpaper wallpaper switcher")
-    parser.add_argument("--name", default="Wallpaper Switcher", help="application display name")
-    parser.add_argument("--version", default="0.1.0", help="application version exposed to QML")
+    parser = argparse.ArgumentParser(description="Theme-aware wallpaper browser and semantic recolor studio")
+    parser.add_argument("--name", default="Wallpaper Studio", help="application display name")
+    parser.add_argument("--version", default="0.2.0", help="application version exposed to QML")
     parser.add_argument(
         "--wallpapers",
         type=Path,
@@ -30,7 +30,7 @@ def main() -> int:
     app = QGuiApplication(sys.argv)
     app.setApplicationName(args.name)
     app.setOrganizationName("grapes7000")
-    app.setDesktopFileName("wallpaper-switcher")
+    app.setDesktopFileName("wallpaper-studio")
 
     bridge = AppBridge(
         app_name=args.name,
