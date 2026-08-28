@@ -269,6 +269,59 @@ ApplicationWindow {
                             }
                         }
                     }
+
+                    Rectangle {
+                        Layout.fillWidth: true
+                        implicitHeight: associationRow.implicitHeight + Theme.spacingMedium * 2
+                        color: Theme.bgElevated
+                        radius: Theme.radiusSmall
+                        border.width: 1
+                        border.color: Theme.border
+
+                        RowLayout {
+                            id: associationRow
+                            anchors.left: parent.left
+                            anchors.right: parent.right
+                            anchors.verticalCenter: parent.verticalCenter
+                            anchors.leftMargin: Theme.spacingMedium
+                            anchors.rightMargin: Theme.spacingMedium
+                            spacing: Theme.spacingSmall
+
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: 1
+                                Text {
+                                    text: "Theme association"
+                                    color: Theme.textPrimary
+                                    font.family: Theme.fontFamily
+                                    font.pixelSize: Theme.textBody
+                                    font.weight: Font.DemiBold
+                                }
+                                Text {
+                                    text: root.selectedTheme
+                                        ? "theme " + root.selectedTheme + " will load this wallpaper"
+                                        : "Choose a theme to bind this wallpaper"
+                                    color: Theme.textMuted
+                                    font.family: Theme.fontFamily
+                                    font.pixelSize: Theme.textTiny
+                                }
+                            }
+
+                            ComboBox {
+                                id: browseThemeBox
+                                Layout.preferredWidth: 220
+                                model: appBridge.themes
+                                font.family: Theme.fontFamily
+                                font.pixelSize: Theme.textSmall
+                                onCurrentTextChanged: if (currentText) root.selectedTheme = currentText
+                            }
+                            QuietButton {
+                                label: "Associate"
+                                primary: true
+                                onClicked: appBridge.associateSelectedWithTheme(root.selectedTheme)
+                            }
+                        }
+                    }
                 }
             }
 
@@ -421,8 +474,12 @@ ApplicationWindow {
                             }
                             QuietButton {
                                 label: "Apply"
-                                primary: true
                                 onClicked: appBridge.applyRecolor(root.selectedTheme)
+                            }
+                            QuietButton {
+                                label: "Associate recolored"
+                                primary: true
+                                onClicked: appBridge.associateRecolorWithTheme(root.selectedTheme)
                             }
                         }
 
@@ -483,8 +540,8 @@ ApplicationWindow {
             }
             Text {
                 text: root.mode === 0
-                    ? "← → select    Enter set    R refresh"
-                    : "Enter apply    R refresh"
+                    ? "← → select    Enter set    Associate saves for theme    R refresh"
+                    : "Enter apply    Associate recolored saves for theme    R refresh"
                 color: Theme.textSecondary
                 font.family: Theme.fontFamily
                 font.pixelSize: Theme.textTiny
