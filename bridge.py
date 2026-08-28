@@ -8,6 +8,7 @@ import tempfile
 from pathlib import Path
 
 from PySide6.QtCore import QObject, Property, QUrl, Signal, Slot
+from PySide6.QtGui import QImage
 
 
 SUPPORTED_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".jxl"}
@@ -34,7 +35,7 @@ class AppBridge(QObject):
         self,
         *,
         app_name: str = "Wallpaper Studio",
-        version: str = "0.2.0",
+        version: str = "0.3.0",
         wallpaper_dir: Path,
     ) -> None:
         super().__init__()
@@ -48,6 +49,7 @@ class AppBridge(QObject):
         self._template_name = ""
         self._regions: list[dict[str, str]] = []
         self._recolor_preview_url = ""
+        self._recolor_preview_theme = ""
         self._themes: list[str] = []
         self.refreshThemes()
         self.refresh()
@@ -137,6 +139,32 @@ class AppBridge(QObject):
             / self._template_name / "template.json"
         )
 
+    def _theme_wallpaper_path(self, theme: str) -> Path:
+        clean = self._safe_name(theme)
+        if theme not in self._themes and clean not in self._themes:
+            raise ValueError(f"Unknown theme: {theme}")
+        return Path.home() / ".config" / "hypr" / "wallpapers" / f"{clean}.png"
+
+    def _write_theme_wallpaper(self, source: Path, theme: str) -> Path:
+        source = source.expanduser().resolve()
+        if not source.is_file():
+            raise OSError(f"Wallpaper does not exist: {source}")
+        destination = self._theme_wallpaper_path(theme)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+
+        image = QImage(str(source))
+        if image.isNull():
+            raise OSError(f"Could not decode image: {source.name}")
+        temporary = destination.with_name(f".{destination.stem}.wallpaper-studio.tmp.png")
+        temporary.unlink(missing_ok=True)
+        try:
+            if not image.save(str(temporary), "PNG"):
+                raise OSError(f"Could not encode {source.name} as PNG")
+            temporary.replace(destination)
+        finally:
+            temporary.unlink(missing_ok=True)
+        return destination
+
     def _load_template(self, name: str) -> bool:
         self._template_name = name
         path = self._template_path()
@@ -213,6 +241,53 @@ class AppBridge(QObject):
         self._themes = sorted(names, key=str.casefold)
         self.themesChanged.emit()
 
+    @Slot(str, result=str)
+    def themeWallpaperUrl(self, theme: str) -> str:  # noqa: N802
+        if not theme:
+            return ""
+        try:
+            path = self._theme_wallpaper_path(theme)
+        except ValueError:
+            return ""
+        return QUrl.fromLocalFile(str(path)).toString() if path.is_file() else ""
+
+    @Slot(str, result=bool)
+    def associateSelectedWithTheme(self, theme: str) -> bool:  # noqa: N802
+        if not theme:
+            self._set_status("Choose a theme first")
+            return False
+        if not (0 <= self._selected_index < len(self._wallpapers)):
+            self._set_status("Select a wallpaper first")
+            return False
+        source = Path(self._wallpapers[self._selected_index]["path"])
+        try:
+            destination = self._write_theme_wallpaper(source, theme)
+            self._set_status(f"Associated {source.name} with theme {theme} → {destination}")
+            return True
+        except (OSError, ValueError) as exc:
+            self._set_status(f"Could not associate wallpaper: {exc}")
+            return False
+
+    @Slot(str, result=bool)
+    def associateRecolorWithTheme(self, theme: str) -> bool:  # noqa: N802
+        if not theme:
+            self._set_status("Choose a theme first")
+            return False
+        if not self._template_name:
+            self._set_status("Import the selected wallpaper into Recolor first")
+            return False
+        if not self._recolor_preview_url or self._recolor_preview_theme != theme:
+            if not self.previewRecolor(theme):
+                return False
+        source = Path(QUrl(self._recolor_preview_url).toLocalFile())
+        try:
+            destination = self._write_theme_wallpaper(source, theme)
+            self._set_status(f"Associated recolored {self._template_name} with theme {theme} → {destination}")
+            return True
+        except (OSError, ValueError) as exc:
+            self._set_status(f"Could not associate recolored wallpaper: {exc}")
+            return False
+
     @Slot(int)
     def selectIndex(self, index: int) -> None:  # noqa: N802
         if not self._wallpapers:
@@ -274,6 +349,7 @@ class AppBridge(QObject):
             if not self._load_template(name):
                 return False
             self._recolor_preview_url = ""
+            self._recolor_preview_theme = ""
             self.recolorChanged.emit()
             self._set_status(f"Detected {len(self._regions)} semantic color regions")
             return True
@@ -287,6 +363,8 @@ class AppBridge(QObject):
             return
         self._regions[index] = {**self._regions[index], "role": role}
         if self._save_regions():
+            self._recolor_preview_url = ""
+            self._recolor_preview_theme = ""
             self.recolorChanged.emit()
             self._set_status(f"Mapped {self._regions[index]['source']} → {role}")
 
@@ -312,6 +390,7 @@ class AppBridge(QObject):
                 self._set_status("wallgen did not return a rendered wallpaper")
                 return False
             self._recolor_preview_url = QUrl.fromLocalFile(str(output.resolve())).toString()
+            self._recolor_preview_theme = theme
             self.recolorChanged.emit()
             self._set_status(f"Previewed {self._template_name} with {theme}")
             return True
@@ -336,6 +415,7 @@ class AppBridge(QObject):
             output = Path((proc.stdout or "").strip().splitlines()[-1]).expanduser()
             if output.is_file():
                 self._recolor_preview_url = QUrl.fromLocalFile(str(output.resolve())).toString()
+                self._recolor_preview_theme = theme
                 self.recolorChanged.emit()
             self._set_status(f"Applied {self._template_name} with {theme}")
             return True
