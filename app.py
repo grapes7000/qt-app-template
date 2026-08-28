@@ -18,7 +18,7 @@ def main() -> int:
 
     parser = argparse.ArgumentParser(description="Theme-aware wallpaper browser and semantic recolor studio")
     parser.add_argument("--name", default="Wallpaper Studio", help="application display name")
-    parser.add_argument("--version", default="0.2.0", help="application version exposed to QML")
+    parser.add_argument("--version", default="0.3.0", help="application version exposed to QML")
     parser.add_argument(
         "--wallpapers",
         type=Path,
