@@ -1,3 +1,21 @@
+## Start here: important change to the order
+
+The next task is **Slice 1 checkpoint A (small visual playground)**. Do not begin by authoring the 8–10 production components. The user wants to run a tiny QML demo, play with metrics and color variants, maybe compare Figma concepts, then approve the exact look. This is the first part of Slice 1; checkpoint B (stable reusable controls and complete Studio) requires a new plan and explicit approval. Slice 2 follows later.
+
+The demo must read and export a **portable, versioned `design/geometry.json`** with semantic logical-pixel fields; the dimensions in buttons/tabs must reference reactive token properties, not magic numbers. Copying the JSON alongside its compatible loader into a new app should produce matching geometry. Do not create a second UI repository.
+
+**Paste this short PLAN request into OpenCode first:**
+
+```text
+Read AGENTS.md, docs/ROADMAP.md, docs/DESIGN_SYSTEM.md, docs/CURRENT_STATE.md, and inspect the actual Qt app and git status.
+
+PLAN ONLY Slice 1 checkpoint A: a tiny launchable PySide6/QML visual design playground with connected active/inactive tabs, clean flat panels, 2–3 subtly dimensional button looks, and live adjustable semantic geometry/colors. Plan a portable, versioned design/geometry.json baseline, import/export and a reusable QML Metrics loader. Keep colors separately themed. Provide the files to touch, data schema, tests, and expected appearance. Preserve existing app features. Do NOT build a full component library, IDE, or extra repo.
+
+Do not edit files. Stop and wait for my approval.
+```
+
+After approval, instruct OpenCode to **build only checkpoint A and STOP** for user visual review. Do not use the original generic "next slice" prompt to implement all Slice 1 criteria at once.
+
 # OpenCode workflow: plan one slice, approve, then build
 
 This is the workflow for developing the template into a launchable component gallery/Studio with two bounded slices. OpenCode must read AGENTS.md and the documents linked there first.
