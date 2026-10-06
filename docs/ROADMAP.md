@@ -1,3 +1,40 @@
+## Build order clarification: two slices, with a visual checkpoint first
+
+**Slice 1, checkpoint A — exploratory visual demo FIRST.** Plan and, after approval, build a very small runnable Qt Quick/QML playground from existing app.py: representative connected white active/gray inactive tabs, a couple of subtly tactile button options, clean flat inputs/panels, controls to change radius/heights/spacing/padding/neutral colors live, and comparison states. Show precise current numbers and export/import portable geometry JSON. Keep these examples provisional. User should try the demo and may compare a Figma design. **STOP and get explicit visual approval before formalizing reusable components**.
+
+**Slice 1, checkpoint B — finished foundations.** Only with separate plan/approval, finalize semantic Theme/Metrics/Typography/Motion, approximately 8–10 production QML control families, full gallery/token inspector/editor/presets and cross-page reuse. Use chosen aesthetics from checkpoint A. Slice 1 acceptance criteria below apply to the entire finished slice, not checkpoint A. Checkpoint A only needs a functioning demo, live changes, portable JSON and a basic smoke test.
+
+**Slice 2 — extended components and simple SplitView playground** as already described. No arbitrary IDE docking system.
+
+### Portable geometry contract (required from checkpoint A onward)
+
+A standalone, versioned JSON file such as `design/geometry.json` is the semantic source of baseline sizing. Illustrative shape:
+
+```json
+{
+  "schema_version": 1,
+  "units": "logical_px",
+  "geometry": {
+    "controlHeight": 28,
+    "tabHeight": 32,
+    "radiusControl": 4,
+    "radiusPanel": 6,
+    "spacingSmall": 8,
+    "spacingMedium": 12,
+    "sidebarWidth": 220
+  }
+}
+```
+
+The implementation must specify final allowed keys, validation/ranges, loading precedence, and how a compatible new PySide6/QML app imports the file. Geometry values propagate through reactive semantic properties such as `Metrics.radiusControl`, never scattered hardcoded numbers. Color themes are independent. An app-local preview override must not overwrite baseline repo JSON or the external `theme-engine` file unless the user explicitly exports. Export/import geometry separately from the full colors/typography preset; error on invalid versions without partial changes.
+
+Checkpoint A gate:
+- [ ] Playground launches using the actual QML template.
+- [ ] Real visual variants can be adjusted interactively and show exact values.
+- [ ] Portable geometry JSON exports/imports and uses semantic logical-pixel values.
+- [ ] Existing theme/bridge demos are intact, large surfaces remain flat.
+- [ ] OpenCode stops for visual review before building checkpoint B.
+
 # Two-slice roadmap: reusable Qt design system and visual studio
 
 **Status:** specification only. No features listed here are implemented just because they are in this document. Read docs/CURRENT_STATE.md and the code first.
