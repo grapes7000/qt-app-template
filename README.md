@@ -1,5 +1,20 @@
 # qt-app-template
 
+## Design System Studio roadmap (planned; not yet implemented)
+
+We are evolving this **same repository** into a launchable visual workshop for making reusable PySide6/Qt Quick/QML components and tuning semantic UI tokens. No second UI-kit repo is required right now.
+
+**Two approved scope boundaries, not yet code-complete:**
+1. **Slice 1:** semantic Theme/Metrics/Typography/Motion tokens; production reusable buttons, icon buttons, inputs/search, connected active/inactive tabs, panels, section headers, toolbars/navigation; an interactive component gallery plus live token editor, saved presets and JSON import/export.
+2. **Slice 2:** checkboxes, switches, radios, dropdowns, menus, dialogs, tooltips, toast, badges/progress, status bar and keyboard/accessibility improvements; a basic Qt Quick SplitView layout playground with optional side panes and an upper/lower work area.
+
+The look is **modern, light, and flat** with subtle tactile 1 px depth on **tabs and small buttons only**. Do not make the entire app Windows 95 style. Do not build full VS Code/Zed drag-and-drop docking.
+
+**For OpenCode:** read [AGENTS.md](AGENTS.md), then [the exact plan-first/build workflow](docs/OPENCODE_WORKFLOW.md). Other governing specs: [roadmap + acceptance criteria](docs/ROADMAP.md), [semantic design-system contracts](docs/DESIGN_SYSTEM.md), [tests](docs/TESTING.md), [truthful implementation status](docs/CURRENT_STATE.md).
+
+The **existing** Components page is just an early demo of a few controls; the full gallery/editor described above is a future deliverable, not current functionality. OpenCode must plan the first incomplete slice and wait for approval before writing code.
+
+
 A reusable Linux desktop application shell built from the generic frontend architecture in `pwmgr`.
 
 The template uses **PySide6 + Qt Quick/QML** with a deliberately small Python/QML boundary and tight integration with the `grapes7000/themes` desktop theme contract.
