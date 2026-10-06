@@ -1,3 +1,13 @@
+## Design decision: prototype the look before finalizing control APIs
+
+This is a **design exploration first**, not a mandate to prebuild 10 settled widgets. Slice 1 checkpoint A should be a tiny QML playground (connected tabs, variants of buttons, clean inputs/panels, editable sizes/colors, comparison views) inside the launchable template. The user experiments, potentially in Figma too, and explicitly approves the design before a separately authorized checkpoint B stabilizes the production components and tokens. Do not lock in a fully beveled Windows-95 aesthetic: depth belongs only on active tabs and small buttons; other areas stay modern/flat.
+
+### Portable, app-independent geometry file
+
+Design and implement a dedicated `design/geometry.json` file with `schema_version`, `units: "logical_px"`, and a `geometry` object with purpose-named numbers. For example: `controlHeight`, `tabHeight`, `toolbarHeight`, `radiusControl`, `radiusPanel`, `spacingSmall`, `spacingMedium`, `sidebarWidth`. Do not bake these into each QML button/tab. Reactively expose them as semantic Metrics properties loaded/validated by a small reusable Python/QML loader (exact API to be planned). A copied JSON can be moved to a new app that includes the compatible loader; the file by itself does not restyle unrelated Qt applications. Color tokens remain distinct.
+
+Provide an exact schema, acceptable numeric ranges and atomic import validation; support local Studio overrides, reset and independent JSON export. Distinguish repo baseline file, external desktop theme colors, and user-local preview overrides; NEVER accidentally edit `~/.config/theme-engine/generated/theme.json`. Document the import path and test reuse on a second example QML page. The values should be editable live at checkpoint A, but their **visual defaults remain provisional until approval**.
+
 # Design-system architecture and component contracts
 
 This is an implementation **specification**, not a claim that the described components exist. See docs/CURRENT_STATE.md.
