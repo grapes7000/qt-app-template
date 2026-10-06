@@ -1,3 +1,13 @@
+## New requirement: visual-first development
+
+As of 2026-10-06 the user wants to prototype/tune the **visual look before committing to reusable component APIs**. The first incomplete checkpoint is Slice 1A: a small launchable QML playground with live editable values and app-independent versioned `design/geometry.json` import/export. Then stop for the user's visual review (including any Figma examples). After separate approval, complete Slice 1B with stabilized semantic tokens, 8–10 reusable components and the full gallery/editor. Only then Slice 2. This is **planned only; not implemented**.
+
+The baseline geometry JSON is meant to be copied to other compatible apps together with a compatible reader. Size/radius/spacing values should flow through semantic properties. Color themes stay separate.
+
+- [ ] Slice 1A: exploratory QML playground + portable geometry file + visual approval
+- [ ] Slice 1B: production semantic controls, full component gallery and Studio
+- [ ] Slice 2: extended controls and basic SplitView layout
+
 # Current state / handoff
 
 ## Verified baseline at planning time (2026-10-06)
