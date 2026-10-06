@@ -1,5 +1,12 @@
 # Agent instructions (OpenCode and other coding agents)
 
+## Mandatory prototype-first gate (overrides generic slice wording below)
+
+**FIRST TASK = Slice 1 checkpoint A, NOT the final 8–10 controls.** Plan a minimal, launchable PySide6/QML visual playground using the existing app.py and few provisional tabs/buttons/inputs/panels. Let user edit geometry and colors live, compare looks, save/export numbers. STOP for hands-on design feedback and optional Figma reference. Only after a NEW explicit approval, plan/build checkpoint B: finalize semantic token APIs and production components/gallery. Slice 2 remains extended controls and simple SplitView. Do not create another repo or full VS Code docking system.
+
+No style-dependent dimensions, radii, spacing, or padding hardcoded in app pages/controls. Define an independently portable versioned JSON contract (e.g. `design/geometry.json`), with semantic keys and numeric logical-pixel values. Load these into reactive QML metrics properties; support local Studio overrides and standalone JSON export/import. The user can copy the geometry JSON **with a compatible loader** into other apps to match dimensions without copying color themes. Do not write into the external desktop-theme contract. Test loading the copied file and invalid schema. Do not finalize aesthetic defaults before user reviews the visual demo.
+
+
 This repository is a **PySide6 + Qt Quick/QML app template and future visual design-system studio**. The immediate job is the **two-slice plan** in docs/ROADMAP.md. Do not build a separate UI-kit repository, a VS Code clone, or a universal docking engine.
 
 ## Required reading before touching code
