@@ -1,3 +1,14 @@
+## Visual-first checkpoint A: required verification
+
+Before finalizing 8–10 reusable production controls, verify the **tiny working QML demo**:
+- Launch from existing app.py and adjust tabs/button geometry and color variants live.
+- Check tabs are connected white selected / pale gray inactive, and big surfaces stay flat rather than Windows 95-style beveled.
+- Adjust semantic radius/height/padding/spacing through UI; ensure actual QML instances react and exact values are visible.
+- Export/import a standalone versioned `design/geometry.json`; validate numbers/units and unsupported versions, with atomic rejection of invalid values.
+- Copy geometry JSON and compatible loader to a second simple QML app/page and verify matching control sizes/spacing; no hard-coded absolute repo paths, no dependence on this repo installed at runtime.
+- Confirm only app-local preview settings change; external desktop theme contract remains untouched.
+- **STOP** after working playground for user aesthetic feedback (possibly informed by Figma); do not treat provisional examples as finalized component APIs.
+
 # Verification / acceptance checklist for OpenCode
 
 Do not call work complete because a syntax check passed. Verify **code, behavior, appearance, and portability**. This document describes required checks for future slices; it does not claim those checks or tests currently exist.
