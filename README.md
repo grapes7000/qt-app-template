@@ -1,5 +1,12 @@
 # qt-app-template
 
+## Design first: new OpenCode starting point
+
+**Do the small demo before the finished design system.** Slice 1 begins with checkpoint A: a runnable QML playground for adjusting tabs, small buttons and semantic sizing/colors. Once the user has experimented (potentially with Figma concepts) and approved the look, checkpoint B implements the ~8–10 stable reusable components, complete gallery/editor and presets. Slice 2 remains extended controls and a simple split layout—not a VS Code-like IDE.
+
+All geometry should be semantic, with an independently portable versioned file such as `design/geometry.json`; new compatible Qt apps can load a copy of that file with the matching loader. Colors remain separately themed. See [OpenCode instructions](docs/OPENCODE_WORKFLOW.md).
+
+
 ## Design System Studio roadmap (planned; not yet implemented)
 
 We are evolving this **same repository** into a launchable visual workshop for making reusable PySide6/Qt Quick/QML components and tuning semantic UI tokens. No second UI-kit repo is required right now.
