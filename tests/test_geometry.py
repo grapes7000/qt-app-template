@@ -15,7 +15,14 @@ from PySide6.QtQuick import QQuickItem
 from PySide6.QtTest import QTest
 
 from bridge import AppBridge
-from geometry import RANGES, GeometryBridge, geometry_document, read_geometry, validate_geometry
+from geometry import (
+    PREVIEW_COLOR_PRESETS,
+    RANGES,
+    GeometryBridge,
+    geometry_document,
+    read_geometry,
+    validate_geometry,
+)
 from theme_engine import FALLBACK, ThemeBridge, resolve_contract
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -103,6 +110,30 @@ class GeometryTests(unittest.TestCase):
         before = (self.bridge.geometryJson, self.bridge.previewColorsJson)
         self.assertFalse(self.bridge.loadPreview())
         self.assertEqual(before, (self.bridge.geometryJson, self.bridge.previewColorsJson))
+
+    def test_color_comparison_presets_are_complete_and_session_only(self) -> None:
+        original_theme = self.contract.read_bytes()
+        expected = {
+            "light": ("#F5F5F6", "#7F8288"),
+            "dark": ("#18191B", "#AEB0B5"),
+            "purple-light": ("#F6F5FB", "#6C5CE7"),
+            "purple-dark": ("#141319", "#8B7CF8"),
+        }
+        for name, (background, accent) in expected.items():
+            with self.subTest(name=name):
+                self.assertTrue(self.bridge.applyColorPreset(name))
+                colors = json.loads(self.bridge.previewColorsJson)
+                self.assertEqual(colors["bg"], background)
+                self.assertEqual(colors["accent"], accent)
+                self.assertEqual(colors, PREVIEW_COLOR_PRESETS[name])
+
+        before = self.bridge.previewColorsJson
+        self.assertFalse(self.bridge.applyColorPreset("not-a-preset"))
+        self.assertEqual(self.bridge.previewColorsJson, before)
+        self.assertEqual(self.contract.read_bytes(), original_theme)
+
+        self.bridge.resetPreview()
+        self.assertEqual(json.loads(self.bridge.previewColorsJson), {})
 
     def test_external_theme_fallback_and_atomic_reload(self) -> None:
         resolved = resolve_contract(self.contract)
