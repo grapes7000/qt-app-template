@@ -6,7 +6,7 @@
 
 All geometry should be semantic, with an independently portable versioned file such as `design/geometry.json`; new compatible Qt apps can load a copy of that file with the matching loader. Colors remain separately themed. See [OpenCode instructions](docs/OPENCODE_WORKFLOW.md).
 
-**Checkpoint A playground is now runnable:** launch `app.py`, choose **Components**, and adjust the tab/button/panel geometry or color samples live. Use **Light comparison** to try the selected white/inactive gray reference even under a dark desktop theme. Save or load one app-local preview, or export/import the standalone geometry JSON. See [the version-1 geometry contract and copy instructions](docs/GEOMETRY.md). The visual defaults and provisional controls await your review; the finished gallery and stable component APIs remain planned for checkpoint B.
+**Checkpoint A playground is now runnable:** launch `app.py`, choose **Components**, and adjust the tab/button/panel geometry or color samples live. Use **System**, **Light**, **Dark**, **Purple light**, and **Purple dark** to compare the active desktop theme, neutral monochrome references, and the preserved legacy purple light/dark palettes. Save or load one app-local preview, or export/import the standalone geometry JSON. See [the version-1 geometry contract and copy instructions](docs/GEOMETRY.md). The visual defaults and provisional controls await your review; the finished gallery and stable component APIs remain planned for checkpoint B.
 
 
 ## Design System Studio roadmap (checkpoint A prototype built)
