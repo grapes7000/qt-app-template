@@ -21,11 +21,23 @@ ApplicationWindow {
         Theme.applyEngine(themeBridge.name, themeBridge.colorsJson, themeBridge.dark, themeBridge.fontFamily)
     }
 
-    Component.onCompleted: syncTheme()
+    function syncPreview() {
+        Theme.applyPreview(geometryBridge.previewColorsJson)
+    }
+
+    Component.onCompleted: {
+        syncTheme()
+        syncPreview()
+    }
 
     Connections {
         target: themeBridge
         function onThemeChanged() { root.syncTheme() }
+    }
+
+    Connections {
+        target: geometryBridge
+        function onPreviewChanged() { root.syncPreview() }
     }
 
     RowLayout {
@@ -33,7 +45,7 @@ ApplicationWindow {
         spacing: 0
 
         Rectangle {
-            Layout.preferredWidth: Theme.sidebarWidth
+            Layout.preferredWidth: Metrics.sidebarWidth
             Layout.fillHeight: true
             color: Theme.bgElevated
 
@@ -81,7 +93,7 @@ ApplicationWindow {
 
                 Rectangle {
                     Layout.fillWidth: true
-                    implicitHeight: 1
+                    implicitHeight: Metrics.edgeWidth
                     color: Theme.border
                     Layout.bottomMargin: Theme.spacingXSmall
                 }
@@ -99,7 +111,7 @@ ApplicationWindow {
                 anchors.top: parent.top
                 anchors.bottom: parent.bottom
                 anchors.right: parent.right
-                width: 1
+                width: Metrics.edgeWidth
                 color: Theme.border
             }
         }
@@ -111,7 +123,7 @@ ApplicationWindow {
 
             StackLayout {
                 anchors.fill: parent
-                anchors.margins: Theme.contentMargin
+                anchors.margins: Metrics.contentMargin
                 currentIndex: root.currentPage
 
                 HomePage {}

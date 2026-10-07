@@ -10,6 +10,7 @@ from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
 
 from bridge import AppBridge
+from geometry import GeometryBridge
 from theme_engine import ThemeBridge
 
 
@@ -26,10 +27,12 @@ def main() -> int:
 
     bridge = AppBridge(app_name=args.name, version=args.version)
     theme_bridge = ThemeBridge()
+    geometry_bridge = GeometryBridge(Path(__file__).resolve().parent / "design" / "geometry.json")
 
     engine = QQmlApplicationEngine()
     engine.rootContext().setContextProperty("appBridge", bridge)
     engine.rootContext().setContextProperty("themeBridge", theme_bridge)
+    engine.rootContext().setContextProperty("geometryBridge", geometry_bridge)
 
     qml_path = Path(__file__).resolve().parent / "qml" / "Main.qml"
     engine.load(QUrl.fromLocalFile(str(qml_path)))
@@ -37,7 +40,10 @@ def main() -> int:
         print(f"ERROR: failed to load {qml_path}", file=sys.stderr)
         return 1
 
-    return app.exec()
+    result = app.exec()
+    # Destroy QML roots while their Python context objects still exist.
+    del engine
+    return result
 
 
 if __name__ == "__main__":

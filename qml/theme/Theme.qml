@@ -6,7 +6,17 @@ QtObject {
     property string engineName: "Built-in"
     property string fontFamily: ""
     property var _engine: ({})
+    property var _preview: ({})
     property int _version: 0
+
+    function applyPreview(colorsJson) {
+        try {
+            _preview = colorsJson ? JSON.parse(colorsJson) : ({})
+        } catch (e) {
+            _preview = ({})
+        }
+        _version++
+    }
 
     function applyEngine(name, colorsJson, isDark, font) {
         engineName = name || "Built-in"
@@ -48,8 +58,24 @@ QtObject {
 
     function c(name) {
         const version = _version
-        return (version >= 0 && _engine[name]) ? _engine[name] : fallback(name)
+        if (version >= 0 && _preview[name])
+            return _preview[name]
+        return _engine[name] || fallback(name)
     }
+
+    // Provisional playground roles. Theme-engine colors remain the source beneath previews.
+    readonly property color workspaceBackground: c("workspaceBackground") || surface
+    readonly property color panelBackground: c("panelBackground") || surface
+    readonly property color tabActive: c("tabActive") || workspaceBackground
+    readonly property color tabInactive: c("tabInactive") || surfaceAlt
+    readonly property color tabEdge: c("tabEdge") || borderStrong
+    readonly property color controlFace: c("controlFace") || surfaceAlt
+    readonly property color controlHover: c("controlHover") || surfaceHover
+    readonly property color controlPressed: c("controlPressed") || surfaceActive
+    readonly property color controlHighlight: c("controlHighlight") || bgElevated
+    readonly property color controlShadow: c("controlShadow") || borderStrong
+    readonly property color inputBackground: c("inputBackground") || surface
+    readonly property color divider: c("divider") || border
 
     readonly property color bg: c("bg")
     readonly property color bgElevated: c("bgElevated")
@@ -80,18 +106,18 @@ QtObject {
     readonly property color selection: c("selection")
 
     // Compact desktop design tokens. Color remains theme-engine driven; geometry does not.
-    readonly property int radiusSmall: 4
-    readonly property int radiusMedium: 6
-    readonly property int radiusLarge: 8
-    readonly property int radiusXLarge: 10
+    readonly property int radiusSmall: Metrics.radiusSmall
+    readonly property int radiusMedium: Metrics.radiusMedium
+    readonly property int radiusLarge: Metrics.radiusLarge
+    readonly property int radiusXLarge: Metrics.radiusXLarge
 
-    readonly property int spacingXXSmall: 4
-    readonly property int spacingXSmall: 6
-    readonly property int spacingSmall: 8
-    readonly property int spacingMedium: 12
-    readonly property int spacingLarge: 16
-    readonly property int spacingXLarge: 20
-    readonly property int spacingXXLarge: 24
+    readonly property int spacingXXSmall: Metrics.spacingXXSmall
+    readonly property int spacingXSmall: Metrics.spacingXSmall
+    readonly property int spacingSmall: Metrics.spacingSmall
+    readonly property int spacingMedium: Metrics.spacingMedium
+    readonly property int spacingLarge: Metrics.spacingLarge
+    readonly property int spacingXLarge: Metrics.spacingXLarge
+    readonly property int spacingXXLarge: Metrics.spacingXXLarge
 
     readonly property int textTiny: 10
     readonly property int textSmall: 11
@@ -99,8 +125,8 @@ QtObject {
     readonly property int textSection: 13
     readonly property int textTitle: 16
 
-    readonly property int controlHeightSmall: 26
-    readonly property int controlHeight: 30
-    readonly property int sidebarWidth: 196
-    readonly property int contentMargin: 20
+    readonly property int controlHeightSmall: Metrics.controlHeight - Metrics.spacingXXSmall
+    readonly property int controlHeight: Metrics.controlHeight
+    readonly property int sidebarWidth: Metrics.sidebarWidth
+    readonly property int contentMargin: Metrics.contentMargin
 }

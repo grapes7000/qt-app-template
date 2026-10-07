@@ -5,8 +5,8 @@ import "../theme"
 Button {
     id: root
     implicitHeight: Theme.controlHeight
-    leftPadding: Theme.spacingMedium
-    rightPadding: Theme.spacingMedium
+    leftPadding: Metrics.buttonPadding
+    rightPadding: Metrics.buttonPadding
 
     contentItem: Text {
         text: root.text
@@ -19,9 +19,9 @@ Button {
     }
 
     background: Rectangle {
-        radius: Theme.radiusSmall
+        radius: Metrics.radiusControl
         color: root.down ? Theme.accentStrong : (root.hovered ? Theme.accentStrong : Theme.accent)
         border.color: root.activeFocus ? Theme.focusRing : "transparent"
-        border.width: root.activeFocus ? 1 : 0
+        border.width: root.activeFocus ? Metrics.edgeWidth : 0
     }
 }

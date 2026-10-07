@@ -29,15 +29,15 @@ A standalone, versioned JSON file such as `design/geometry.json` is the semantic
 The implementation must specify final allowed keys, validation/ranges, loading precedence, and how a compatible new PySide6/QML app imports the file. Geometry values propagate through reactive semantic properties such as `Metrics.radiusControl`, never scattered hardcoded numbers. Color themes are independent. An app-local preview override must not overwrite baseline repo JSON or the external `theme-engine` file unless the user explicitly exports. Export/import geometry separately from the full colors/typography preset; error on invalid versions without partial changes.
 
 Checkpoint A gate:
-- [ ] Playground launches using the actual QML template.
-- [ ] Real visual variants can be adjusted interactively and show exact values.
-- [ ] Portable geometry JSON exports/imports and uses semantic logical-pixel values.
-- [ ] Existing theme/bridge demos are intact, large surfaces remain flat.
+- [x] Playground launches using the actual QML template. (2026-10-06: bounded xcb GUI launch and offscreen QML smoke)
+- [x] Real visual variants can be adjusted interactively and show exact values. (2026-10-06: reactive QML property tests and light/dark render inspection; user design review pending)
+- [x] Portable geometry JSON exports/imports and uses semantic logical-pixel values. (2026-10-06: round-trip, invalid-schema and copied second-app tests)
+- [x] Existing theme/bridge demos are intact, large surfaces remain flat. (2026-10-06: QML and theme/bridge checks; rendered preview inspection)
 - [ ] OpenCode stops for visual review before building checkpoint B.
 
 # Two-slice roadmap: reusable Qt design system and visual studio
 
-**Status:** specification only. No features listed here are implemented just because they are in this document. Read docs/CURRENT_STATE.md and the code first.
+**Status:** checkpoint A prototype built and tested (2026-10-06), awaiting user visual approval. The rest of Slice 1 and all of Slice 2 remain specifications; read docs/CURRENT_STATE.md and the code first.
 
 ## Product goal
 

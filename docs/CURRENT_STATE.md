@@ -1,10 +1,10 @@
 ## New requirement: visual-first development
 
-As of 2026-10-06 the user wants to prototype/tune the **visual look before committing to reusable component APIs**. The first incomplete checkpoint is Slice 1A: a small launchable QML playground with live editable values and app-independent versioned `design/geometry.json` import/export. Then stop for the user's visual review (including any Figma examples). After separate approval, complete Slice 1B with stabilized semantic tokens, 8–10 reusable components and the full gallery/editor. Only then Slice 2. This is **planned only; not implemented**.
+As of 2026-10-06 the user wants to prototype/tune the **visual look before committing to reusable component APIs**. The Slice 1A playground and portable geometry code are built and checked below; the **user's visual approval is still pending**. After separate approval, complete Slice 1B with stabilized semantic tokens, 8–10 reusable components and the full gallery/editor. Only then Slice 2.
 
 The baseline geometry JSON is meant to be copied to other compatible apps together with a compatible reader. Size/radius/spacing values should flow through semantic properties. Color themes stay separate.
 
-- [ ] Slice 1A: exploratory QML playground + portable geometry file + visual approval
+- [ ] Slice 1A: exploratory QML playground + portable geometry file + visual approval (code built; user visual approval pending)
 - [ ] Slice 1B: production semantic controls, full component gallery and Studio
 - [ ] Slice 2: extended controls and basic SplitView layout
 
@@ -32,6 +32,14 @@ Read from main of grapes7000/qt-app-template (tree 1480599c552dc8632113404cfbd9a
 - any arbitrary docking/IDE system (deliberately not planned).
 
 Do not mark any of these implemented solely because they appear in docs.
+
+## Checkpoint A implementation verified (2026-10-06)
+
+- `design/geometry.json`, `geometry.py`, and reactive `qml/theme/Metrics.qml` provide strict version-1 logical-pixel geometry. `Theme.qml` keeps its old geometry names as aliases. The standalone JSON, compatible loader, and QML metrics module were copied to a second temporary app/page and loaded successfully.
+- The existing `app.py` launches the expanded Components playground. It displays connected tab variants, two neutral button treatments plus an accent button, flat input/panels, editable semantic geometry and neutral colors with exact values. A light session comparison and reset are available; preview controls `PreviewTab`/`PreviewButton` remain provisional. `PreviewButton` is also instantiated on Home.
+- Import/export applies only geometry; one app-local saved preview holds geometry and color overrides. Invalid imports and invalid saved previews are rejected atomically. The desktop theme contract remains read-only. Existing Home bridge/Settings and external theme reload remain present.
+- Evidence: `QT_QPA_PLATFORM=offscreen PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B -m unittest discover -s tests -v` passed 5 tests; a bounded xcb graphical `QQmlApplicationEngine` load and event loop exited normally with one root and no runtime QML warnings. Light and dark playground screenshots were rendered and inspected. User hands-on visual feedback is **still pending**.
+- Scope remaining: checkpoint B production APIs, full gallery, typography/motion, named multi-presets, broader keyboard/accessibility checks; then Slice 2. Do not consider Slice 1 complete.
 
 ## Slice status (edit only when verified)
 

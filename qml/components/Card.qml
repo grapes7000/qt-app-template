@@ -9,15 +9,15 @@ Rectangle {
     property string subtitle: ""
 
     color: Theme.surface
-    radius: Theme.radiusMedium
+    radius: Metrics.radiusPanel
     border.color: Theme.border
-    border.width: 1
-    implicitHeight: contentColumn.implicitHeight + (Theme.spacingMedium * 2)
+    border.width: Metrics.edgeWidth
+    implicitHeight: contentColumn.implicitHeight + (Metrics.panelPadding * 2)
 
     ColumnLayout {
         id: contentColumn
         anchors.fill: parent
-        anchors.margins: Theme.spacingMedium
+        anchors.margins: Metrics.panelPadding
         spacing: Theme.spacingSmall
 
         Text {

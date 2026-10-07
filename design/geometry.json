@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "units": "logical_px",
+  "geometry": {
+    "controlHeight": 30,
+    "tabHeight": 32,
+    "buttonPadding": 12,
+    "tabPadding": 12,
+    "panelPadding": 12,
+    "spacingXXSmall": 4,
+    "spacingXSmall": 6,
+    "spacingSmall": 8,
+    "spacingMedium": 12,
+    "spacingLarge": 16,
+    "spacingXLarge": 20,
+    "spacingXXLarge": 24,
+    "radiusSmall": 4,
+    "radiusMedium": 6,
+    "radiusLarge": 8,
+    "radiusXLarge": 10,
+    "radiusControl": 4,
+    "radiusPanel": 6,
+    "radiusTab": 4,
+    "sidebarWidth": 196,
+    "contentMargin": 20,
+    "contractPathMaxWidth": 560,
+    "edgeWidth": 1,
+    "indicatorWidth": 2,
+    "indicatorHeight": 14,
+    "swatchWidth": 112,
+    "swatchHeight": 54
+  }
+}

@@ -20,17 +20,17 @@ Button {
     }
 
     background: Rectangle {
-        radius: Theme.radiusSmall
+        radius: Metrics.radiusSmall
         color: root.selected ? Theme.surfaceActive : (root.hovered ? Theme.surfaceHover : "transparent")
 
         Rectangle {
             visible: root.selected
             anchors.left: parent.left
-            anchors.leftMargin: 2
+            anchors.leftMargin: Metrics.indicatorWidth
             anchors.verticalCenter: parent.verticalCenter
-            width: 2
-            height: 14
-            radius: 1
+            width: Metrics.indicatorWidth
+            height: Metrics.indicatorHeight
+            radius: Metrics.edgeWidth
             color: Theme.accent
         }
     }

@@ -28,7 +28,7 @@ ColumnLayout {
 
     Rectangle {
         Layout.fillWidth: true
-        implicitHeight: 1
+        implicitHeight: Metrics.edgeWidth
         color: Theme.border
     }
 
@@ -49,7 +49,7 @@ ColumnLayout {
             Text { text: "Font"; color: Theme.textMuted; font.family: Theme.fontFamily; font.pixelSize: Theme.textBody }
             Text { text: Theme.fontFamily.length ? Theme.fontFamily : "Application default"; color: Theme.textPrimary; font.family: Theme.fontFamily; font.pixelSize: Theme.textBody }
             Text { text: "Contract"; color: Theme.textMuted; font.family: Theme.fontFamily; font.pixelSize: Theme.textBody }
-            Text { text: themeBridge.sourcePath; color: Theme.textSecondary; font.family: Theme.fontFamily; font.pixelSize: Theme.textSmall; elide: Text.ElideMiddle; Layout.maximumWidth: 560 }
+            Text { text: themeBridge.sourcePath; color: Theme.textSecondary; font.family: Theme.fontFamily; font.pixelSize: Theme.textSmall; elide: Text.ElideMiddle; Layout.maximumWidth: Metrics.contractPathMaxWidth }
         }
     }
 

@@ -6,8 +6,10 @@
 
 All geometry should be semantic, with an independently portable versioned file such as `design/geometry.json`; new compatible Qt apps can load a copy of that file with the matching loader. Colors remain separately themed. See [OpenCode instructions](docs/OPENCODE_WORKFLOW.md).
 
+**Checkpoint A playground is now runnable:** launch `app.py`, choose **Components**, and adjust the tab/button/panel geometry or color samples live. Use **Light comparison** to try the selected white/inactive gray reference even under a dark desktop theme. Save or load one app-local preview, or export/import the standalone geometry JSON. See [the version-1 geometry contract and copy instructions](docs/GEOMETRY.md). The visual defaults and provisional controls await your review; the finished gallery and stable component APIs remain planned for checkpoint B.
 
-## Design System Studio roadmap (planned; not yet implemented)
+
+## Design System Studio roadmap (checkpoint A prototype built)
 
 We are evolving this **same repository** into a launchable visual workshop for making reusable PySide6/Qt Quick/QML components and tuning semantic UI tokens. No second UI-kit repo is required right now.
 
@@ -19,7 +21,7 @@ The look is **modern, light, and flat** with subtle tactile 1 px depth on **tabs
 
 **For OpenCode:** read [AGENTS.md](AGENTS.md), then [the exact plan-first/build workflow](docs/OPENCODE_WORKFLOW.md). Other governing specs: [roadmap + acceptance criteria](docs/ROADMAP.md), [semantic design-system contracts](docs/DESIGN_SYSTEM.md), [tests](docs/TESTING.md), [truthful implementation status](docs/CURRENT_STATE.md).
 
-The **existing** Components page is just an early demo of a few controls; the full gallery/editor described above is a future deliverable, not current functionality. OpenCode must plan the first incomplete slice and wait for approval before writing code.
+The **current** Components page is a checkpoint-A playground of provisional controls; the full production gallery/editor described above is a future deliverable, not current functionality. OpenCode must plan and obtain approval for checkpoint B before writing its code.
 
 
 A reusable Linux desktop application shell built from the generic frontend architecture in `pwmgr`.
@@ -98,7 +100,7 @@ The core rules are:
 - color communicates state while layout, spacing, weight, and separators provide most hierarchy;
 - the built-in fallback palette is neutral graphite/gray so the shell remains useful even without the external theme engine.
 
-Geometry and color are intentionally separated. `Theme.qml` owns both sets of tokens, but external themes override the semantic **color** roles while the compact spacing/type/radius system remains stable. This lets every downstream app share the same visual DNA while still adopting any compatible desktop theme.
+Geometry and color are intentionally separated. `Metrics.qml` reads portable `design/geometry.json`; the existing `Theme.qml` geometry names alias those metrics for compatibility. External themes override semantic **color** roles, while app-local previews can temporarily tune geometry and colors without changing the desktop contract. This lets downstream apps share dimensions while adopting different compatible desktop color themes.
 
 For new components, prefer tokens such as:
 

@@ -36,7 +36,7 @@ ScrollView {
 
         Rectangle {
             Layout.fillWidth: true
-            implicitHeight: 1
+            implicitHeight: Metrics.edgeWidth
             color: Theme.border
         }
 
@@ -54,8 +54,8 @@ ScrollView {
                     placeholderText: "Your name"
                     Layout.fillWidth: true
                     implicitHeight: Theme.controlHeight
-                    leftPadding: Theme.spacingSmall
-                    rightPadding: Theme.spacingSmall
+                    leftPadding: Metrics.buttonPadding
+                    rightPadding: Metrics.buttonPadding
                     color: Theme.textPrimary
                     placeholderTextColor: Theme.textMuted
                     font.family: Theme.fontFamily
@@ -65,12 +65,13 @@ ScrollView {
                     background: Rectangle {
                         color: Theme.surfaceAlt
                         border.color: nameField.activeFocus ? Theme.focusRing : Theme.border
-                        border.width: 1
-                        radius: Theme.radiusSmall
+                        border.width: Metrics.edgeWidth
+                        radius: Metrics.radiusControl
                     }
                 }
 
                 PrimaryButton {
+                    objectName: "homePrimaryButton"
                     text: "Call Python"
                     onClicked: resultText.text = appBridge.greet(nameField.text)
                 }
@@ -91,6 +92,11 @@ ScrollView {
             title: "Ready for a real backend"
             subtitle: "Keep QML focused on presentation. Put wallet, sync, media, backup, or other application logic behind Python services and expose only deliberate properties, signals, and slots through the bridge."
             Layout.fillWidth: true
+            PreviewButton {
+                objectName: "homePreviewButton"
+                text: "Tactile button preview"
+                onClicked: resultText.text = "This provisional control is also used in Components."
+            }
         }
     }
 }
