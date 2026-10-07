@@ -58,14 +58,156 @@ COLOR_KEYS = frozenset(
         "bgElevated",
         "surface",
         "surfaceAlt",
+        "surfaceHover",
+        "surfaceActive",
         "border",
         "borderStrong",
         "textPrimary",
         "textSecondary",
         "textMuted",
+        "accent",
+        "accentStrong",
+        "accentSoft",
+        "accentSoftHover",
+        "focusRing",
+        "selection",
+        "onAccent",
     }
 )
 HEX_COLOR = re.compile(r"^#[0-9a-fA-F]{6}$")
+
+# Session-only design references for the checkpoint-A playground. These are
+# intentionally separate from the external desktop theme contract.
+PREVIEW_COLOR_PRESETS: dict[str, dict[str, str]] = {
+    "light": {
+        "bg": "#F5F5F6",
+        "bgElevated": "#F0F0F2",
+        "surface": "#FFFFFF",
+        "surfaceAlt": "#E6E6E8",
+        "surfaceHover": "#EDEDEF",
+        "surfaceActive": "#E5E5E8",
+        "border": "#D7D8DC",
+        "borderStrong": "#BFC1C6",
+        "textPrimary": "#222326",
+        "textSecondary": "#666970",
+        "textMuted": "#91949B",
+        "accent": "#7F8288",
+        "accentStrong": "#666970",
+        "accentSoft": "#E7E8EA",
+        "accentSoftHover": "#DCDDDF",
+        "focusRing": "#7F8288",
+        "selection": "#C7C8CC",
+        "onAccent": "#FFFFFF",
+        "workspaceBackground": "#FFFFFF",
+        "panelBackground": "#FFFFFF",
+        "tabActive": "#FFFFFF",
+        "tabInactive": "#E6E6E8",
+        "tabEdge": "#D1D2D5",
+        "controlFace": "#F1F1F2",
+        "controlHover": "#EDEDEF",
+        "controlPressed": "#E5E5E8",
+        "controlHighlight": "#FAFAFB",
+        "controlShadow": "#D1D2D5",
+        "inputBackground": "#FFFFFF",
+        "divider": "#D7D8DC",
+    },
+    "dark": {
+        "bg": "#18191B",
+        "bgElevated": "#1D1E21",
+        "surface": "#1F2023",
+        "surfaceAlt": "#232428",
+        "surfaceHover": "#292A2E",
+        "surfaceActive": "#303136",
+        "border": "#2A2B2F",
+        "borderStrong": "#5F6167",
+        "textPrimary": "#D7D7D9",
+        "textSecondary": "#929399",
+        "textMuted": "#676A72",
+        "accent": "#AEB0B5",
+        "accentStrong": "#C9C9CC",
+        "accentSoft": "#303136",
+        "accentSoftHover": "#3A3C41",
+        "focusRing": "#AEB0B5",
+        "selection": "#3A3C41",
+        "onAccent": "#18191B",
+        "workspaceBackground": "#1F2023",
+        "panelBackground": "#1F2023",
+        "tabActive": "#1F2023",
+        "tabInactive": "#292A2E",
+        "tabEdge": "#5F6167",
+        "controlFace": "#292A2E",
+        "controlHover": "#303136",
+        "controlPressed": "#232428",
+        "controlHighlight": "#3A3C41",
+        "controlShadow": "#111214",
+        "inputBackground": "#1D1E21",
+        "divider": "#2A2B2F",
+    },
+    "purple-light": {
+        "bg": "#F6F5FB",
+        "bgElevated": "#FFFFFF",
+        "surface": "#FFFFFF",
+        "surfaceAlt": "#F1EFF7",
+        "surfaceHover": "#E9E6F2",
+        "surfaceActive": "#E0DCF0",
+        "border": "#E2DFEE",
+        "borderStrong": "#C8C2DE",
+        "textPrimary": "#211F2A",
+        "textSecondary": "#5C576E",
+        "textMuted": "#8F8AA0",
+        "accent": "#6C5CE7",
+        "accentStrong": "#5748C9",
+        "accentSoft": "#EEEBFB",
+        "accentSoftHover": "#E3DEF7",
+        "focusRing": "#6C5CE7",
+        "selection": "#6C5CE7",
+        "onAccent": "#FFFFFF",
+        "workspaceBackground": "#FFFFFF",
+        "panelBackground": "#FFFFFF",
+        "tabActive": "#FFFFFF",
+        "tabInactive": "#F1EFF7",
+        "tabEdge": "#C8C2DE",
+        "controlFace": "#F1EFF7",
+        "controlHover": "#E9E6F2",
+        "controlPressed": "#E0DCF0",
+        "controlHighlight": "#FFFFFF",
+        "controlShadow": "#C8C2DE",
+        "inputBackground": "#FFFFFF",
+        "divider": "#E2DFEE",
+    },
+    "purple-dark": {
+        "bg": "#141319",
+        "bgElevated": "#1B1A22",
+        "surface": "#211F2A",
+        "surfaceAlt": "#262432",
+        "surfaceHover": "#2C2A3A",
+        "surfaceActive": "#322F44",
+        "border": "#33303F",
+        "borderStrong": "#46415C",
+        "textPrimary": "#ECE9F4",
+        "textSecondary": "#A8A3BA",
+        "textMuted": "#6F6A80",
+        "accent": "#8B7CF8",
+        "accentStrong": "#A294FB",
+        "accentSoft": "#2A2740",
+        "accentSoftHover": "#33305A",
+        "focusRing": "#A294FB",
+        "selection": "#8B7CF8",
+        "onAccent": "#14131A",
+        "workspaceBackground": "#211F2A",
+        "panelBackground": "#211F2A",
+        "tabActive": "#211F2A",
+        "tabInactive": "#262432",
+        "tabEdge": "#46415C",
+        "controlFace": "#262432",
+        "controlHover": "#2C2A3A",
+        "controlPressed": "#322F44",
+        "controlHighlight": "#46415C",
+        "controlShadow": "#0B0A0F",
+        "inputBackground": "#1B1A22",
+        "divider": "#33303F",
+    },
+}
 
 
 def validate_geometry(document: object) -> dict[str, int]:
@@ -206,34 +348,35 @@ class GeometryBridge(QObject):
         self.previewChanged.emit()
         self._report("Reset to baseline geometry and current desktop theme")
 
+    @Slot(str, result=bool)
+    def applyColorPreset(self, preset: str) -> bool:  # noqa: N802 - QML-facing API
+        """Apply a session-only reference palette without touching the desktop theme."""
+        colors = PREVIEW_COLOR_PRESETS.get(preset)
+        if colors is None:
+            self._report(f"Unknown color preset: {preset}")
+            return False
+        self._colors = dict(colors)
+        self.previewChanged.emit()
+        label = preset.replace("-", " ").title()
+        self._report(f"{label} comparison preview; desktop theme untouched")
+        return True
+
     @Slot()
     def compareLight(self) -> None:
-        """Session-only light reference against the unchanged desktop contract."""
-        self._colors = {
-            "bg": "#F5F5F6",
-            "bgElevated": "#F0F0F2",
-            "surface": "#FFFFFF",
-            "surfaceAlt": "#E6E6E8",
-            "border": "#D7D8DC",
-            "borderStrong": "#C7C8CC",
-            "textPrimary": "#222326",
-            "textSecondary": "#666970",
-            "textMuted": "#91949B",
-            "workspaceBackground": "#FFFFFF",
-            "panelBackground": "#FFFFFF",
-            "tabActive": "#FFFFFF",
-            "tabInactive": "#E6E6E8",
-            "tabEdge": "#D1D2D5",
-            "controlFace": "#F1F1F2",
-            "controlHover": "#EDEDEF",
-            "controlPressed": "#E5E5E8",
-            "controlHighlight": "#FAFAFB",
-            "controlShadow": "#D1D2D5",
-            "inputBackground": "#FFFFFF",
-            "divider": "#D7D8DC",
-        }
-        self.previewChanged.emit()
-        self._report("Light comparison preview; desktop theme untouched")
+        """Backward-compatible alias used by earlier checkpoint-A UI/tests."""
+        self.applyColorPreset("light")
+
+    @Slot()
+    def compareDark(self) -> None:
+        self.applyColorPreset("dark")
+
+    @Slot()
+    def comparePurpleLight(self) -> None:  # noqa: N802 - QML-facing API
+        self.applyColorPreset("purple-light")
+
+    @Slot()
+    def comparePurpleDark(self) -> None:  # noqa: N802 - QML-facing API
+        self.applyColorPreset("purple-dark")
 
     @Slot(str, result=bool)
     def importGeometry(self, path: str) -> bool:
