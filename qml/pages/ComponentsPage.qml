@@ -70,10 +70,14 @@ Flickable {
             font.family: Theme.fontFamily
             font.pixelSize: Theme.textBody
         }
-        RowLayout {
+        Flow {
+            Layout.fillWidth: true
             spacing: Metrics.spacingSmall
-            PreviewButton { text: "Light comparison"; onClicked: geometryBridge.compareLight() }
-            PreviewButton { text: "Reset to desktop theme"; onClicked: geometryBridge.resetPreview() }
+            PreviewButton { text: "System"; onClicked: geometryBridge.resetPreview() }
+            PreviewButton { text: "Light"; onClicked: geometryBridge.applyColorPreset("light") }
+            PreviewButton { text: "Dark"; onClicked: geometryBridge.applyColorPreset("dark") }
+            PreviewButton { text: "Purple light"; onClicked: geometryBridge.applyColorPreset("purple-light") }
+            PreviewButton { text: "Purple dark"; onClicked: geometryBridge.applyColorPreset("purple-dark") }
         }
 
         Rectangle {
